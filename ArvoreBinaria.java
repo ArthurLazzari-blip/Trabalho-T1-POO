@@ -8,7 +8,6 @@ public class ArvoreBinaria<E extends Comparable<E>> {
     public ArvoreBinaria() {
     }
 
-    // Inserir um novo elemento na Árvore Binária de Busca
     public boolean insert(E e) {
         if (root == null) {
             root = new TreeNode<>(e);
@@ -24,7 +23,7 @@ public class ArvoreBinaria<E extends Comparable<E>> {
                     parent = current;
                     current = current.right;
                 } else {
-                    return false; // Elemento duplicado (mesmo ID) não é inserido
+                    return false;
                 }
             }
             if (e.compareTo(parent.element) < 0) {
@@ -37,7 +36,6 @@ public class ArvoreBinaria<E extends Comparable<E>> {
         return true;
     }
 
-    // Pesquisa na Árvore (baseado na Aula 21)
     public E search(E e) {
         TreeNode<E> current = root;
         while (current != null) {
@@ -47,13 +45,12 @@ public class ArvoreBinaria<E extends Comparable<E>> {
             } else if (cmp > 0) {
                 current = current.right;
             } else {
-                return current.element; // Encontrado!
+                return current.element;
             }
         }
-        return null; // Não está na árvore
+        return null;
     }
 
-    // Remoção na Árvore usando Predecessor (exatamente como na Aula 21)
     public boolean delete(E e) {
         TreeNode<E> parent = null;
         TreeNode<E> current = root;
@@ -66,15 +63,14 @@ public class ArvoreBinaria<E extends Comparable<E>> {
                 parent = current;
                 current = current.right;
             } else {
-                break; // Elemento encontrado e apontado por 'current'
+                break;
             }
         }
 
         if (current == null) {
-            return false; // Elemento não existe na árvore
+            return false;
         }
 
-        // Caso 1: O nodo não possui filho à esquerda
         if (current.left == null) {
             if (parent == null) {
                 root = current.right;
@@ -86,7 +82,6 @@ public class ArvoreBinaria<E extends Comparable<E>> {
                 }
             }
         } 
-        // Caso 2 e 3: O nodo possui filho à esquerda (usa o predecessor)
         else {
             TreeNode<E> parentOfRightMost = current;
             TreeNode<E> rightMost = current.left;
@@ -109,7 +104,6 @@ public class ArvoreBinaria<E extends Comparable<E>> {
         return true;
     }
 
-    // Percurso In-ordem: exibe os elementos em ordem crescente de ID
     public void inorder() {
         if (root == null) {
             System.out.println("Não há jogos cadastrados no momento.");
@@ -125,8 +119,6 @@ public class ArvoreBinaria<E extends Comparable<E>> {
         inorder(root.right);
     }
 
-    // Método auxiliar para extrair todos os itens da árvore para uma Lista
-    // (Necessário para aplicar o Quick Sort no Passo 3)
     public List<E> paraLista() {
         List<E> lista = new ArrayList<>();
         preencherListaInorder(root, lista);
