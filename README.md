@@ -2,7 +2,7 @@
 
 Aplicação em Java para o trabalho prático de **Estruturas de Dados e Algoritmos de Ordenação**. O sistema gerencia uma lista de jogos pendentes (*backlog*) utilizando uma **Árvore Binária de Busca** para armazenamento e o algoritmo **Quick Sort** para ordenação sob múltiplos critérios.
 
-- *Arthur Batista Lazzari*
+*Arthur Batista Lazzari*
 
 ## Funcionalidades
 - **Adicionar jogo:** Cadastro com ID único, nome, plataforma, data meta e prioridade;
