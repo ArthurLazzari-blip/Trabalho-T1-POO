@@ -1,4 +1,3 @@
-// Arquivo: Prioridade.java
 public enum Prioridade {
     ALTA(1, "Alta"),
     MEDIA(2, "Média"),
