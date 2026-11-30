@@ -1,13 +1,12 @@
-// Arquivo: Jogo.java
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 public class Jogo implements Comparable<Jogo> {
     private int id;
     private String nome;
-    private LocalDate dataMeta; // Data limite para zerar/jogar
+    private LocalDate dataMeta;
     private Prioridade prioridade;
-    private String plataforma; // Atributo extra para enriquecer o tema (ex: PC, PS5)
+    private String plataforma;
 
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -19,14 +18,12 @@ public class Jogo implements Comparable<Jogo> {
         this.plataforma = plataforma;
     }
 
-    // Getters e Setters
     public int getId() { return id; }
     public String getNome() { return nome; }
     public LocalDate getDataMeta() { return dataMeta; }
     public Prioridade getPrioridade() { return prioridade; }
     public String getPlataforma() { return plataforma; }
 
-    // Define a ordem natural na Árvore Binária de Busca (pelo ID)
     @Override
     public int compareTo(Jogo outro) {
         return Integer.compare(this.id, outro.id);
